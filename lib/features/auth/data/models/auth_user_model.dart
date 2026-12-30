@@ -9,6 +9,7 @@ class AuthUserModel {
     this.accessToken,
   });
 
+  // Parsing JSON
   factory AuthUserModel.fromJson(Map<String, dynamic> json, String fallback) {
     return AuthUserModel(
       username: (json['username'] as String?) ?? fallback,
@@ -16,5 +17,6 @@ class AuthUserModel {
     );
   }
 
+  // Converting to Domain Entity
   AuthUser toEntity() => AuthUser(username: username, accessToken: accessToken);
 }
