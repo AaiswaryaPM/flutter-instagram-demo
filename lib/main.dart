@@ -5,7 +5,7 @@ void main(){
   runApp(
     const MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: home_page(),
+      home: HomePage(),
     ),
   );
 }
