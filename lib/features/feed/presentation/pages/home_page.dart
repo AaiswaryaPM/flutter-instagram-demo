@@ -1,6 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/constants/ig_palette.dart';
+import '../widgets/feed_post_card.dart';
+
+const String _samplePostMediaUrl =
+    'https://images.unsplash.com/photo-1517849845537-4d257902454a?w=1080&q=80';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -210,192 +214,25 @@ class HomePage extends StatelessWidget {
               ),
               const SizedBox(height: 16),
 
-              // Poster Header
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 15),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Container(
-                          width: 38,
-                          height: 38,
-                          decoration: const BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: IgPalette.borderSubtle,
-                          ),
-                          child: const Icon(
-                            Icons.person,
-                            size: 22,
-                            color: IgPalette.background,
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        const Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'username',
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 15,
-                                color: IgPalette.textPrimary,
-                              ),
-                            ),
-                            Text(
-                              'Lorem ipsum dolor sit amet...',
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: IgPalette.textSecondary,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                    IconButton(
-                      onPressed: () => _showComingSoon(context, 'Post options'),
-                      icon: const Icon(
-                        Icons.more_horiz,
-                        color: IgPalette.textSecondary,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 12),
-
-              // Post Media Block
-              Container(
-                width: double.infinity,
-                height: 360,
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.bottomLeft,
-                    end: Alignment.topRight,
-                    colors: IgPalette.storyGradient,
-                  ),
-                ),
-              ),
-
-              // Post Below Part
-              const SizedBox(height: 12),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 15),
-                child: Column(
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const Row(
-                          children: [
-                            Icon(
-                              Icons.favorite_border,
-                              size: 26,
-                              color: IgPalette.textPrimary,
-                            ),
-                            SizedBox(width: 6),
-                            Text(
-                              '333K',
-                              style: TextStyle(
-                                fontWeight: FontWeight.w500,
-                                color: IgPalette.textPrimary,
-                              ),
-                            ),
-                            SizedBox(width: 14),
-                            Icon(
-                              Icons.chat_bubble_outline,
-                              size: 24,
-                              color: IgPalette.textPrimary,
-                            ),
-                            SizedBox(width: 6),
-                            Text(
-                              '77K',
-                              style: TextStyle(
-                                fontWeight: FontWeight.w500,
-                                color: IgPalette.textPrimary,
-                              ),
-                            ),
-                            SizedBox(width: 14),
-                            Icon(
-                              Icons.send_outlined,
-                              size: 24,
-                              color: IgPalette.textPrimary,
-                            ),
-                            SizedBox(width: 6),
-                            Text(
-                              '44.4K',
-                              style: TextStyle(
-                                fontWeight: FontWeight.w500,
-                                color: IgPalette.textPrimary,
-                              ),
-                            ),
-                          ],
-                        ),
-                        const Icon(
-                          Icons.bookmark_border,
-                          size: 26,
-                          color: IgPalette.textPrimary,
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SizedBox(
-                          width: 52,
-                          height: 22,
-                          child: Stack(
-                            children: [
-                              for (int i = 0; i < 3; i++)
-                                Positioned(
-                                  left: i * 14.0,
-                                  child: Container(
-                                    width: 22,
-                                    height: 22,
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      color: IgPalette.border,
-                                      border: Border.all(
-                                        color: IgPalette.background,
-                                        width: 1.5,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 5),
-                        const Expanded(
-                          child: Text.rich(
-                            TextSpan(
-                              style: TextStyle(
-                                fontSize: 13,
-                                color: IgPalette.textSecondary,
-                              ),
-                              children: [
-                                TextSpan(text: 'Liked by '),
-                                TextSpan(
-                                  text: 'Lorem ipsum dolor sit amet, consectetur ',
-                                  style: TextStyle(fontWeight: FontWeight.w600),
-                                ),
-                                TextSpan(
-                                  text: '...',
-                                  style: TextStyle(color: IgPalette.textMuted),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-                  ],
-                ),
+              // 4 Scrollable Feed Posts
+              ListView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: 4,
+                itemBuilder: (context, index) {
+                  return FeedPostCard(
+                    key: ValueKey('feed_post_$index'),
+                    username: 'username',
+                    location: 'Lorem ipsum dolor sit amet...',
+                    imageUrl: _samplePostMediaUrl,
+                    likesCountText: '333K',
+                    commentsCountText: '77K',
+                    sharesCountText: '44.4K',
+                    likedByText: 'Lorem ipsum dolor sit amet, consectetur ',
+                    caption: 'Sample feed post #${index + 1} using shared media.',
+                    onMoreTap: () => _showComingSoon(context, 'Post options'),
+                  );
+                },
               ),
             ],
           ),
