@@ -1,12 +1,22 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/ig_palette.dart';
+
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
+
+  void _showComingSoon(BuildContext context, String label) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(content: Text('$label — Coming Soon')),
+      );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: IgPalette.background,
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(
@@ -21,65 +31,84 @@ class HomePage extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          "Instagram",
+                          'Instagram',
                           style: TextStyle(
-                            color: Colors.black,
+                            color: IgPalette.textPrimary,
                             fontSize: 28,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                        Icon(Icons.keyboard_arrow_down),
+                        Icon(
+                          Icons.keyboard_arrow_down,
+                          color: IgPalette.textPrimary,
+                        ),
                       ],
                     ),
                     Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Stack(
-                          clipBehavior: Clip.none,
-                          children: [
-                            const Icon(Icons.favorite_border, size: 28),
-                            Positioned(
-                              right: 0,
-                              top: 1,
-                              child: Container(
-                                width: 8,
-                                height: 8,
-                                decoration: const BoxDecoration(
-                                  color: Colors.red,
-                                  shape: BoxShape.circle,
-                                ),
+                        InkWell(
+                          onTap: () => _showComingSoon(context, 'Notifications'),
+                          borderRadius: BorderRadius.circular(20),
+                          child: Stack(
+                            clipBehavior: Clip.none,
+                            children: [
+                              const Icon(
+                                Icons.favorite_border,
+                                size: 28,
+                                color: IgPalette.textPrimary,
                               ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(width: 18),
-                        Stack(
-                          clipBehavior: Clip.none,
-                          children: [
-                            const Icon(Icons.send_outlined, size: 26),
-                            Positioned(
-                              right: -6,
-                              top: -5,
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 5,
-                                  vertical: 1,
-                                ),
-                                decoration: const BoxDecoration(
-                                  color: Colors.red,
-                                  shape: BoxShape.circle,
-                                ),
-                                child: const Text(
-                                  "2",
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.bold,
+                              Positioned(
+                                right: 0,
+                                top: 1,
+                                child: Container(
+                                  width: 8,
+                                  height: 8,
+                                  decoration: const BoxDecoration(
+                                    color: IgPalette.igDanger,
+                                    shape: BoxShape.circle,
                                   ),
                                 ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 18),
+                        InkWell(
+                          onTap: () => _showComingSoon(context, 'Direct Messages'),
+                          borderRadius: BorderRadius.circular(20),
+                          child: Stack(
+                            clipBehavior: Clip.none,
+                            children: [
+                              const Icon(
+                                Icons.send_outlined,
+                                size: 26,
+                                color: IgPalette.textPrimary,
+                              ),
+                              Positioned(
+                                right: -6,
+                                top: -5,
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 5,
+                                    vertical: 1,
+                                  ),
+                                  decoration: const BoxDecoration(
+                                    color: IgPalette.igDanger,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: const Text(
+                                    '2',
+                                    style: TextStyle(
+                                      color: IgPalette.background,
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     ),
@@ -115,31 +144,29 @@ class HomePage extends StatelessWidget {
                                     : const LinearGradient(
                                         begin: Alignment.bottomLeft,
                                         end: Alignment.topRight,
-                                        colors: [
-                                          Color(0xFFF58529),
-                                          Color(0xFFDD2A7B),
-                                          Color(0xFF8134AF),
-                                        ],
+                                        colors: IgPalette.storyGradient,
                                       ),
                                 color: isOwnStory
-                                    ? const Color(0xFFE0E0E0)
+                                    ? IgPalette.borderSubtle
                                     : null,
                               ),
                               child: Container(
                                 padding: EdgeInsets.all(isOwnStory ? 0 : 2.5),
                                 decoration: const BoxDecoration(
                                   shape: BoxShape.circle,
-                                  color: Colors.white,
+                                  color: IgPalette.background,
                                 ),
                                 child: Container(
                                   decoration: const BoxDecoration(
                                     shape: BoxShape.circle,
-                                    color: Color(0xFFE0E0E0),
+                                    color: IgPalette.borderSubtle,
                                   ),
                                   child: Icon(
                                     Icons.person,
                                     size: 40,
-                                    color: Colors.white.withValues(alpha: 0.9),
+                                    color: IgPalette.background.withValues(
+                                      alpha: 0.9,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -152,17 +179,17 @@ class HomePage extends StatelessWidget {
                                   width: 22,
                                   height: 22,
                                   decoration: BoxDecoration(
-                                    color: Colors.black87,
+                                    color: IgPalette.textSecondary,
                                     shape: BoxShape.circle,
                                     border: Border.all(
-                                      color: Colors.white,
+                                      color: IgPalette.background,
                                       width: 2,
                                     ),
                                   ),
                                   child: const Icon(
                                     Icons.add,
                                     size: 14,
-                                    color: Colors.white,
+                                    color: IgPalette.background,
                                   ),
                                 ),
                               ),
@@ -170,10 +197,10 @@ class HomePage extends StatelessWidget {
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          isOwnStory ? "Your story" : "story",
+                          isOwnStory ? 'Your story' : 'story',
                           style: const TextStyle(
                             fontSize: 12,
-                            color: Colors.black87,
+                            color: IgPalette.textSecondary,
                           ),
                         ),
                       ],
@@ -197,12 +224,12 @@ class HomePage extends StatelessWidget {
                           height: 38,
                           decoration: const BoxDecoration(
                             shape: BoxShape.circle,
-                            color: Color(0xFFE0E0E0),
+                            color: IgPalette.borderSubtle,
                           ),
                           child: const Icon(
                             Icons.person,
                             size: 22,
-                            color: Colors.white,
+                            color: IgPalette.background,
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -210,23 +237,30 @@ class HomePage extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "username",
+                              'username',
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 fontSize: 15,
+                                color: IgPalette.textPrimary,
                               ),
                             ),
                             Text(
-                              "Lorem ipsum dolor sit amet...",
-                              style: TextStyle(fontSize: 12),
+                              'Lorem ipsum dolor sit amet...',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: IgPalette.textSecondary,
+                              ),
                             ),
                           ],
                         ),
                       ],
                     ),
-                    const Icon(
-                      Icons.more_horiz,
-                      color: Colors.black87,
+                    IconButton(
+                      onPressed: () => _showComingSoon(context, 'Post options'),
+                      icon: const Icon(
+                        Icons.more_horiz,
+                        color: IgPalette.textSecondary,
+                      ),
                     ),
                   ],
                 ),
@@ -241,11 +275,7 @@ class HomePage extends StatelessWidget {
                   gradient: LinearGradient(
                     begin: Alignment.bottomLeft,
                     end: Alignment.topRight,
-                    colors: [
-                      Color(0xFFF58529),
-                      Color(0xFFDD2A7B),
-                      Color(0xFF8134AF),
-                    ],
+                    colors: IgPalette.storyGradient,
                   ),
                 ),
               ),
@@ -261,29 +291,54 @@ class HomePage extends StatelessWidget {
                       children: [
                         const Row(
                           children: [
-                            Icon(Icons.favorite_border, size: 26),
+                            Icon(
+                              Icons.favorite_border,
+                              size: 26,
+                              color: IgPalette.textPrimary,
+                            ),
                             SizedBox(width: 6),
                             Text(
-                              "333K",
-                              style: TextStyle(fontWeight: FontWeight.w500),
+                              '333K',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w500,
+                                color: IgPalette.textPrimary,
+                              ),
                             ),
                             SizedBox(width: 14),
-                            Icon(Icons.chat_bubble_outline, size: 24),
+                            Icon(
+                              Icons.chat_bubble_outline,
+                              size: 24,
+                              color: IgPalette.textPrimary,
+                            ),
                             SizedBox(width: 6),
                             Text(
-                              "77K",
-                              style: TextStyle(fontWeight: FontWeight.w500),
+                              '77K',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w500,
+                                color: IgPalette.textPrimary,
+                              ),
                             ),
                             SizedBox(width: 14),
-                            Icon(Icons.send_outlined, size: 24),
+                            Icon(
+                              Icons.send_outlined,
+                              size: 24,
+                              color: IgPalette.textPrimary,
+                            ),
                             SizedBox(width: 6),
                             Text(
-                              "44.4K",
-                              style: TextStyle(fontWeight: FontWeight.w500),
+                              '44.4K',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w500,
+                                color: IgPalette.textPrimary,
+                              ),
                             ),
                           ],
                         ),
-                        const Icon(Icons.bookmark_border, size: 26),
+                        const Icon(
+                          Icons.bookmark_border,
+                          size: 26,
+                          color: IgPalette.textPrimary,
+                        ),
                       ],
                     ),
                     const SizedBox(height: 10),
@@ -303,9 +358,9 @@ class HomePage extends StatelessWidget {
                                     height: 22,
                                     decoration: BoxDecoration(
                                       shape: BoxShape.circle,
-                                      color: const Color(0xFFD6D6D6),
+                                      color: IgPalette.border,
                                       border: Border.all(
-                                        color: Colors.white,
+                                        color: IgPalette.background,
                                         width: 1.5,
                                       ),
                                     ),
@@ -320,17 +375,17 @@ class HomePage extends StatelessWidget {
                             TextSpan(
                               style: TextStyle(
                                 fontSize: 13,
-                                color: Colors.black87,
+                                color: IgPalette.textSecondary,
                               ),
                               children: [
-                                TextSpan(text: "Liked by "),
+                                TextSpan(text: 'Liked by '),
                                 TextSpan(
-                                  text: "Lorem ipsum dolor sit amet, consectetur ",
+                                  text: 'Lorem ipsum dolor sit amet, consectetur ',
                                   style: TextStyle(fontWeight: FontWeight.w600),
                                 ),
                                 TextSpan(
-                                  text: "...",
-                                  style: TextStyle(color: Colors.black54),
+                                  text: '...',
+                                  style: TextStyle(color: IgPalette.textMuted),
                                 ),
                               ],
                             ),
@@ -345,28 +400,6 @@ class HomePage extends StatelessWidget {
             ],
           ),
         ),
-      ),
-
-      // Bottom Navigation Bar
-      bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed,
-        currentIndex: 0,
-        showSelectedLabels: false,
-        showUnselectedLabels: false,
-        selectedItemColor: Colors.black,
-        unselectedItemColor: Colors.black87,
-        backgroundColor: Colors.white,
-        elevation: 0,
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
-          BottomNavigationBarItem(icon: Icon(Icons.search), label: "Search"),
-          BottomNavigationBarItem(icon: Icon(Icons.add_box_outlined), label: "Create"),
-          BottomNavigationBarItem(icon: Icon(Icons.movie_outlined), label: "Reels"),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.account_circle_outlined),
-            label: "Profile",
-          ),
-        ],
       ),
     );
   }

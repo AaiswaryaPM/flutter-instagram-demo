@@ -1,8 +1,13 @@
-class AuthFailure implements Exception {
-  final String message;
+import 'package:equatable/equatable.dart';
 
+class AuthFailure extends Equatable implements Exception {
   const AuthFailure(this.message);
 
+  final String message;
+
   @override
-  String toString() => message;
+  List<Object?> get props => [message];
+
+  @override
+  String toString() => 'AuthFailure: $message';
 }

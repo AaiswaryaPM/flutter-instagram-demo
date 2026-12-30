@@ -5,4 +5,6 @@ abstract interface class AuthRepository {
     required String username,
     required String password,
   });
+
+  Future<void> signOut();
 }
