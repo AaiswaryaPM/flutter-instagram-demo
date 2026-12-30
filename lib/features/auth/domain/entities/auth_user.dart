@@ -1,4 +1,6 @@
-class AuthUser {
+import 'package:equatable/equatable.dart';
+
+class AuthUser extends Equatable {
   final String username;
   final String? accessToken;
 
@@ -6,4 +8,7 @@ class AuthUser {
     required this.username,
     this.accessToken,
   });
+
+  @override
+  List<Object?> get props => [username, accessToken];
 }

@@ -15,6 +15,7 @@ dependencies:
   google_fonts: ^9.0.0
   flutter_bloc: ^9.1.4
   http: ^1.7.0
+  equatable: ^3.0.0
 
 dev_dependencies:
   flutter_test:
