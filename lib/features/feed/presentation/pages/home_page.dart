@@ -4,7 +4,7 @@ import '../../../../core/constants/ig_palette.dart';
 import '../widgets/feed_post_card.dart';
 
 const String _samplePostMediaUrl =
-    'https://images.unsplash.com/photo-1517849845537-4d257902454a?w=1080&q=80';
+    'https://images.unsplash.com/photo-1798483573838-139dfdb1f772?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});

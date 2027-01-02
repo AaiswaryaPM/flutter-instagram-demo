@@ -14,15 +14,15 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  final _formKey = GlobalKey<FormState>();
-  final _usernameController = TextEditingController();
+  final _formKey = GlobalKey<FormState>();              // A unique key attached to the 'Form' widget so we can trigger all field 'validator' functions at once.
+  final _usernameController = TextEditingController();  // Track and read what the user types into the input boxes.
   final _passwordController = TextEditingController();
 
-  bool _obscurePassword = true;
-  bool _hasFormInput = false;
+  bool _obscurePassword = true;        // Controls whether password characters are hidden as dots (true by default).
+  bool _hasFormInput = false;          // Tracks whether both fields currently have text so the "Log in" text opacity can subtly brighten.
 
   @override
-  void initState() {
+  void initState() {    // Runs once when the screen is created. Attaches '_onFieldChanged' to both controllers so it runs every time the user types or deletes a character.
     super.initState();
     _usernameController.addListener(_onFieldChanged);
     _passwordController.addListener(_onFieldChanged);
@@ -48,11 +48,12 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   void _submit(bool isLoading) {
-    if (isLoading) return;
-    FocusScope.of(context).unfocus();
+    if (isLoading) return;              // Guards against duplicate taps if a login request is already running.
+    FocusScope.of(context).unfocus();   // Dismisses the on-screen keyboard ('unfocus()').
 
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
+    // Dispatches a 'LoginSubmitted' event to 'AuthBloc' with the trimmed username and raw password.
     context.read<AuthBloc>().add(
           LoginSubmitted(
             username: _usernameController.text.trim(),
@@ -79,7 +80,7 @@ class _LoginPageState extends State<LoginPage> {
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 400),
                         child: Form(
-                          key: _formKey,
+                          key: _formKey,  // Groups the text fields for combined validation.
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
@@ -95,8 +96,8 @@ class _LoginPageState extends State<LoginPage> {
                               const SizedBox(height: 32),
                               TextFormField(
                                 controller: _usernameController,
-                                enabled: !isLoading,
-                                textInputAction: TextInputAction.next,
+                                enabled: !isLoading,                    // Disables typing while logging in.
+                                textInputAction: TextInputAction.next,  // Turns the keyboard's return key into a "Next" button that jumps focus to the password field.
                                 autocorrect: false,
                                 style: const TextStyle(fontSize: 14),
                                 decoration: InputDecoration(
@@ -149,7 +150,7 @@ class _LoginPageState extends State<LoginPage> {
                                 enabled: !isLoading,
                                 obscureText: _obscurePassword,
                                 textInputAction: TextInputAction.done,
-                                onFieldSubmitted: (_) => _submit(isLoading),
+                                onFieldSubmitted: (_) => _submit(isLoading),  // Allows submitting the form directly from the keyboard's "Done" button.
                                 style: const TextStyle(fontSize: 14),
                                 decoration: InputDecoration(
                                   hintText: 'Password',
